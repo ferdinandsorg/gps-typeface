@@ -26,7 +26,7 @@ TARGET = ROOT / "map-geojson/download/GPS-T.zip"
 WEB_FONT = ROOT / "map-geojson/fonts/gps-t.woff2"  # for the glyph overview
 METRICS = ROOT / "map-geojson/data/metrics.json"  # lowest and highest point of every character
 
-VERSION = "1.000"
+VERSION = "1.001"
 UNITS = 2000
 CAP_HEIGHT = 1400
 ASCENDER, DESCENDER = 1950, -350  # leaves room for the dots of Ä Ö Ü
@@ -54,6 +54,7 @@ SPECIAL = {
         "0123456789", FIGURES)},
     ":": ("colon", ":", 970, 0),
     ";": ("semicolon", ";", 1130, -160),
+    "…": ("ellipsis", "…", 270, 0),  # three routes of its own
     "'": ("quotesingle", "'", 500, 900),
     '"': ("quotedbl", '"', 500, 900),
     "(": ("parenleft", "(", 1700, -150),
@@ -74,10 +75,9 @@ SPECIAL = {
     "°": ("degree", "°", 620, 780),
 }
 
-# characters made of one or more commas or periods, so they match in a text:
+# characters made of one or more commas, so they match in a text:
 # name, character, repeated glyph, amount, distance from the baseline, turned by 180 degrees
 COMPOSED = [
-    ("ellipsis", "…", "period", 3, 0, False),
     ("quotesinglbase", "‚", "comma", 1, -150, False),
     ("quotedblbase", "„", "comma", 2, -150, False),
     ("quoteleft", "‘", "comma", 1, 1000, True),
@@ -270,6 +270,7 @@ def build_font():
         characters[ord(char)] = name
 
     font = FontBuilder(UNITS, isTTF=True)
+    font.updateHead(fontRevision=float(VERSION))
     font.setupGlyphOrder(list(glyphs))
     font.setupCharacterMap(characters)
     font.setupGlyf({name: glyph for name, (glyph, _) in glyphs.items()})

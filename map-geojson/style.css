@@ -590,6 +590,14 @@ kbd {
     width: 100%;
 }
 
+/* small windows: the text starts right below the header */
+@media (max-width: 1099px) {
+    #about .intro,
+    #about .intro h2 {
+        margin-top: 0;
+    }
+}
+
 /* small windows: from edge to edge, docks to the header without a gap */
 #figure {
     position: sticky;
@@ -609,7 +617,8 @@ kbd {
 .graphic canvas {
     display: block;
     width: 100%;
-    height: min(42vh, 510px);
+    /* not higher than the lines of the font need in this width, see ride.js */
+    height: min(42vh, 510px, 98vw + 40px);
 }
 
 /* three boxes like in the bar with the letters, exactly one is selected */
@@ -672,7 +681,7 @@ kbd {
 
 @font-face {
     font-family: 'GPS-T';
-    src: url('fonts/gps-t.woff2') format('woff2');
+    src: url('fonts/gps-t.woff2?v=2') format('woff2');
     font-display: swap;
 }
 

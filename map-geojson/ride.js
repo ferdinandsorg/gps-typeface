@@ -15,6 +15,10 @@ const PITCH = 1.1;
 const LEGEND = 90; // px at the bottom that belong to the legend
 
 const CAP_MIDDLE = 700;
+// seen from above the lines of the font fill the graphic, see also .graphic canvas in style.css
+const [ASCENDER, DESCENDER] = [1950, -350];
+const ABOVE = 22; // px for the label above the ascender
+const BELOW = 18; // px below the descender, for the attribution of the map
 
 // orbits: tilt, rotation around the vertical axis, phases of the satellites
 const ORBIT_RADIUS = 1.55;
@@ -123,11 +127,12 @@ export function startRide(canvas, { letters, metrics, letter, next, onLegend, on
         const [cosYaw, sinYaw, cosPitch, sinPitch] = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)];
 
         // from above the letter has the size and position it has in the font
-        const fontUnit = Math.min(height / 2900, width / 2350);
+        const fontUnit = Math.min((height - ABOVE - BELOW) / (ASCENDER - DESCENDER), width / 2350);
+        const flatMiddle = height - BELOW - (CAP_MIDDLE - DESCENDER) * fontUnit;
         const [low, high] = metrics[letter];
         const glyphScale = (high - low) * fontUnit / scene.groundHeight;
         const scale = mix(unit, glyphScale, f);
-        const middle = [width / 2, mix((height - LEGEND) / 2, height / 2, f)];
+        const middle = [width / 2, mix((height - LEGEND) / 2, flatMiddle, f)];
         const flatShift = ((low + high) / 2 - CAP_MIDDLE) * fontUnit;
         const shift = f * flatShift;
 
@@ -173,7 +178,7 @@ export function startRide(canvas, { letters, metrics, letter, next, onLegend, on
         });
 
         if (streets && m * f > 0) {
-            const { minor, major } = getStreets((Math.max(width, height) / 2 + Math.abs(flatShift)) / glyphScale);
+            const { minor, major } = getStreets((Math.max(width / 2, flatMiddle, height - flatMiddle) + Math.abs(flatShift)) / glyphScale);
             layer(0.3 * m * f, () => stroke(minor, '#000', 0.6));
             layer(0.45 * m * f, () => stroke(major, '#000', 1.3));
         }
