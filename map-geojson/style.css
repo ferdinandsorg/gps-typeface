@@ -878,12 +878,18 @@ kbd {
 /* small screens */
 
 @media (max-width: 1000px) {
-    /* no space for the name, only the coordinates: as large as they fit between the arrows */
+    /* the name is only visible until the first coordinates replace it, there is no space for both */
     #logo .name {
+        font-size: var(--barFont);
+        line-height: 1;
+    }
+
+    #logo:has(#coordinates:not(:empty)) .name {
         position: absolute;
         clip-path: inset(50%);
     }
 
+    /* as large as they fit between the arrows */
     #coordinates {
         font-size: min(2rem, (100vw - 180px) / 15.5);
     }

@@ -97,10 +97,43 @@ function markCurrentLetter() {
         $('.arrow-letter', button).textContent = toCapital(neighbour(direction));
     }
     $('#toggleMetrics text').textContent = toCapital(currentLetter);
+    showIcon(currentLetter);
     // keep the active letter visible in the scrollable list on small screens
     const list = $('#letterOverview');
     const { offsetLeft, offsetWidth } = activeButton;
     list.scrollTo({ left: offsetLeft - (list.clientWidth - offsetWidth) / 2, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+}
+
+// the icon of the tab shows the selected letter, as large as in the overview of the glyphs
+async function showIcon(letter) {
+    const [loaded, metrics] = await Promise.all([lettersReady, loadMetrics()]);
+    if (letter !== currentLetter || !loaded.has(letter)) return;
+    const parts = loaded.get(letter);
+    const [[west, south], [east, north]] = getBounds(parts);
+    const [low, high] = metrics[letter]; // in font units, the capitals reach from 0 to 1400
+    const size = 64, padding = 5, space = size - 2 * padding;
+    const lngToLat = Math.cos(south * Math.PI / 180);
+    const units = (high - low) / (north - south); // font units per degree
+    const scale = Math.min(space / 1400, space / (high - low), space / ((east - west) * lngToLat * units));
+    // the middle of the capitals is the middle of the icon, higher and lower characters move inside
+    const top = Math.min(Math.max(size / 2 - (high - 700) * scale, padding), size - padding - (high - low) * scale);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = COLOR;
+    ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = '#000';
+    for (const { coordinates } of parts) {
+        coordinates.forEach(([lng, lat], index) => {
+            const x = size / 2 + (lng - (west + east) / 2) * lngToLat * units * scale;
+            ctx[index ? 'lineTo' : 'moveTo'](x, top + (north - lat) * units * scale);
+        });
+        ctx.closePath();
+    }
+    ctx.fill('evenodd');
+
+    $('link[rel="icon"]').href = canvas.toDataURL();
 }
 
 async function selectLetter(letter) {
