@@ -17,7 +17,7 @@
     --colorDark: #000;
     /* two sizes for all buttons: large (About, Close, Download) and small (views, Imprint, Privacy).
        The large one is limited by the longest button, it has to fit on a phone */
-    --buttonLarge: min(2rem, (100vw - 1rem) / 13);
+    --buttonLarge: min(2rem, (100vw - 1rem) / 13.2);
     --buttonSmall: 1rem;
     --marqueeHeight: 60px;
     --popupPadding: 4rem;
@@ -738,6 +738,8 @@ kbd {
 .download::before,
 .download .button {
     line-height: 1.088;
+    /* the border has the same colour as the button, this keeps it visible around the text */
+    padding: 2px 0.1em;
 }
 
 .download .button {
