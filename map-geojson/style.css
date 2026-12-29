@@ -129,6 +129,11 @@ button {
     font-variation-settings: "wdth" 86, "wght" 900;
 }
 
+/* keeps a link and the words around it in one line */
+.together {
+    white-space: nowrap;
+}
+
 /* invisible extension, keeps the cursor on the link after it got smaller */
 .link:hover::after {
     content: '';
