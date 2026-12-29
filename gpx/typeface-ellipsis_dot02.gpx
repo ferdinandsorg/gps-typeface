@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gpx version="1.1" creator="gps-typeface" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>typeface ellipsis dot02</name>
+    <desc>Planned route, not ridden. Based on OpenStreetMap data (ODbL).</desc>
+  </metadata>
+  <trk>
+    <name>typeface ellipsis dot02</name>
+    <trkseg>
+      <trkpt lat="51.320492" lon="12.378480" />
+      <trkpt lat="51.320492" lon="12.378497" />
+      <trkpt lat="51.320479" lon="12.378678" />
+      <trkpt lat="51.320476" lon="12.378746" />
+      <trkpt lat="51.320474" lon="12.378933" />
+      <trkpt lat="51.320473" lon="12.379008" />
+      <trkpt lat="51.320453" lon="12.380826" />
+      <trkpt lat="51.320442" lon="12.381609" />
+      <trkpt lat="51.320441" lon="12.381715" />
+      <trkpt lat="51.320439" lon="12.381850" />
+      <trkpt lat="51.320434" lon="12.382341" />
+      <trkpt lat="51.320433" lon="12.382490" />
+      <trkpt lat="51.320431" lon="12.382644" />
+      <trkpt lat="51.320430" lon="12.382721" />
+      <trkpt lat="51.320426" lon="12.382910" />
+      <trkpt lat="51.320387" lon="12.382910" />
+      <trkpt lat="51.320351" lon="12.382910" />
+      <trkpt lat="51.320297" lon="12.382910" />
+      <trkpt lat="51.320270" lon="12.382909" />
+      <trkpt lat="51.320149" lon="12.382907" />
+      <trkpt lat="51.319999" lon="12.382905" />
+      <trkpt lat="51.319870" lon="12.382902" />
+      <trkpt lat="51.319846" lon="12.382902" />
+      <trkpt lat="51.319795" lon="12.382901" />
+      <trkpt lat="51.319758" lon="12.382900" />
+      <trkpt lat="51.319727" lon="12.382900" />
+      <trkpt lat="51.319592" lon="12.382892" />
+      <trkpt lat="51.319508" lon="12.382885" />
+      <trkpt lat="51.319398" lon="12.382879" />
+      <trkpt lat="51.319184" lon="12.382868" />
+      <trkpt lat="51.318880" lon="12.382856" />
+      <trkpt lat="51.318583" lon="12.382850" />
+      <trkpt lat="51.318505" lon="12.382848" />
+      <trkpt lat="51.318382" lon="12.382846" />
+      <trkpt lat="51.318275" lon="12.382842" />
+      <trkpt lat="51.318040" lon="12.382836" />
+      <trkpt lat="51.317870" lon="12.382832" />
+      <trkpt lat="51.317670" lon="12.382828" />
+      <trkpt lat="51.317527" lon="12.382825" />
+      <trkpt lat="51.317425" lon="12.382824" />
+      <trkpt lat="51.317302" lon="12.382820" />
+      <trkpt lat="51.317207" lon="12.382817" />
+      <trkpt lat="51.317169" lon="12.382815" />
+      <trkpt lat="51.316565" lon="12.382795" />
+      <trkpt lat="51.316572" lon="12.382315" />
+      <trkpt lat="51.316574" lon="12.382042" />
+      <trkpt lat="51.316575" lon="12.381604" />
+      <trkpt lat="51.316577" lon="12.381241" />
+      <trkpt lat="51.316581" lon="12.380874" />
+      <trkpt lat="51.316581" lon="12.380839" />
+      <trkpt lat="51.316586" lon="12.380512" />
+      <trkpt lat="51.316592" lon="12.379795" />
+      <trkpt lat="51.316598" lon="12.379417" />
+      <trkpt lat="51.316601" lon="12.378843" />
+      <trkpt lat="51.316605" lon="12.378554" />
+      <trkpt lat="51.316611" lon="12.378380" />
+      <trkpt lat="51.316611" lon="12.378362" />
+      <trkpt lat="51.317146" lon="12.378365" />
+      <trkpt lat="51.317395" lon="12.378374" />
+      <trkpt lat="51.317525" lon="12.378379" />
+      <trkpt lat="51.317580" lon="12.378382" />
+      <trkpt lat="51.317802" lon="12.378388" />
+      <trkpt lat="51.317843" lon="12.378389" />
+      <trkpt lat="51.317879" lon="12.378390" />
+      <trkpt lat="51.318538" lon="12.378407" />
+      <trkpt lat="51.319545" lon="12.378435" />
+      <trkpt lat="51.319844" lon="12.378446" />
+      <trkpt lat="51.320112" lon="12.378468" />
+      <trkpt lat="51.320264" lon="12.378473" />
+      <trkpt lat="51.320340" lon="12.378476" />
+      <trkpt lat="51.320370" lon="12.378477" />
+      <trkpt lat="51.320441" lon="12.378478" />
+      <trkpt lat="51.320492" lon="12.378480" />
+    </trkseg>
+  </trk>
+</gpx>

@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <!--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
 <!--++███████╗███████╗██████╗+██████╗+██╗███╗+++██╗+█████╗+███╗+++██╗██████╗+███████╗++++██████╗+██████╗++██████╗+++-->
 <!--++██╔════╝██╔════╝██╔══██╗██╔══██╗██║████╗++██║██╔══██╗████╗++██║██╔══██╗██╔════╝+++██╔═══██╗██╔══██╗██╔════╝+++-->
@@ -6,8 +7,6 @@
 <!--++██║+++++███████╗██║++██║██████╔╝██║██║+╚████║██║++██║██║+╚████║██████╔╝███████║██╗╚██████╔╝██║++██║╚██████╔╝++-->
 <!--++╚═╝+++++╚══════╝╚═╝++╚═╝╚═════╝+╚═╝╚═╝++╚═══╝╚═╝++╚═╝╚═╝++╚═══╝╚═════╝+╚══════╝╚═╝+╚═════╝+╚═╝++╚═╝+╚═════╝+++-->
 <!--+ a website made by ferdinand sorg +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
-
-<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -15,130 +14,174 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Global Positioning System – Typeface (GPS–T)</title>
     <!-- Primary Meta Tags -->
-    <title>Global Positioning System – Typeface (GPS–T)</title>
     <meta name="title" content="Global Positioning System – Typeface (GPS–T)">
-    <meta name="description" content="An experimental typeface generated through GPS tracking. Explore the Typeface and submit your own GPS tracked letters.">
+    <meta name="description" content="An experimental typeface generated through GPS tracking. Explore the letters on the map and download the font.">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://gps-t.ferdinands.org/">
     <meta property="og:title" content="Global Positioning System – Typeface (GPS–T)">
-    <meta property="og:description" content="An experimental typeface generated through GPS tracking. Explore the Typeface and submit your own GPS tracked letters.">
-    <meta property="og:image" content="img/gps-t-header.jpg">
+    <meta property="og:description" content="An experimental typeface generated through GPS tracking. Explore the letters on the map and download the font.">
+    <meta property="og:image" content="https://gps-t.ferdinands.org/img/gps-t-header.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://gps-t.ferdinands.org/">
     <meta property="twitter:title" content="Global Positioning System – Typeface (GPS–T)">
-    <meta property="twitter:description" content="An experimental typeface generated through GPS tracking. Explore the Typeface and submit your own GPS tracked letters.">
-    <meta property="twitter:image" content="img/gps-t-header.jpg">
+    <meta property="twitter:description" content="An experimental typeface generated through GPS tracking. Explore the letters on the map and download the font.">
+    <meta property="twitter:image" content="https://gps-t.ferdinands.org/img/gps-t-header.jpg">
 
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
-    <link rel="manifest" href="img/site.webmanifest">
+    <link rel="manifest" href="site.webmanifest">
     <link rel="mask-icon" href="img/safari-pinned-tab.svg" color="#aef553">
     <meta name="apple-mobile-web-app-title" content="GPS&ndash;T">
     <meta name="application-name" content="GPS&ndash;T">
     <meta name="msapplication-TileColor" content="#aef553">
     <meta name="theme-color" content="#aef553">
 
-    <link rel="stylesheet" href="./css/archivo.css">
-    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://api.mapbox.com" crossorigin>
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="data/letters.json" as="fetch" crossorigin>
+    <link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" integrity="sha384-SDYx9Nwa5fE1fRuBplOPejrcbPOK/ql0Uym6hsGsTvnlC784P5LZhBJIbo8O/O+0" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js" integrity="sha384-8KK5cWPPo2oOBnNju6hBjkoEm4NfYNKN8IoLYBPvwhPZMi9d/nS8HbUA1JyRbxIw" crossorigin></script>
+    <link rel="modulepreload" href="tracks.js">
+    <script type="module" src="script.js"></script>
 </head>
 
 <body>
 
     <header class="header">
-        <button type="button" class="arrows button" name="arrowPrev" id="arrowPrev">←</button>
-        <a href="#" id="logo" class="split" data-splitting>GPS–T <div id="coordinates"><span class="gms"></span></div></a>
-        <button type="button" class="arrows button" name="arrowNext" id="arrowNext">→</button>
+        <button type="button" class="button arrow" id="arrowPrev" aria-label="Previous letter">
+            <span class="arrow-sign">←</span><span class="arrow-letter"></span>
+        </button>
+        <h1 id="logo"><span class="split name" aria-label="GPS–T">GPS–T</span> <span id="coordinates"></span></h1>
+        <button type="button" class="button arrow" id="arrowNext" aria-label="Next letter">
+            <span class="arrow-sign">→</span><span class="arrow-letter"></span>
+        </button>
     </header>
 
-    <nav class="about">
-        <button type="button" class="button small" id="openAbout">About</button>
-    </nav>
-
-
     <div id="map"></div>
+    <div id="fontLines" aria-hidden="true"></div>
+
+    <p class="toast keyboard" id="keyboardHint" role="status"></p>
 
     <footer class="letterControl">
+        <div class="metrics">
+            <button type="button" id="toggleMetrics" aria-pressed="true" aria-label="Vertical metrics" title="Hide vertical metrics">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path class="lines" d="M0 7.5H32M0 24.5H32"/><text x="16" y="24" text-anchor="middle">A</text></svg>
+            </button>
+        </div>
+        <nav class="about">
+            <button type="button" class="hit" data-label="Info" id="openAbout"><span class="button">Info</span></button>
+        </nav>
         <ul id="letterOverview"></ul>
     </footer>
 
-    <div class="popup" id="missingLetter">
-        <a class="closePopup"><button class="button">close</button></a>
-        <div class="popupWrapper">
-            <div class="floating-logo">
-                <div class="wrapper">
-                    <div class="marquee">
-                        <h1 class="logo split" data-splitting>Global Positioning System – Typeface</h1>
-                        <h1 class="rotating-world">🌍</h1>
-                        <h1 class="logo split" data-splitting>Global Positioning System – Typeface</h1>
-                        <h1 class="rotating-world">🌍</h1>
-                        <h1 class="logo split" data-splitting>Global Positioning System – Typeface</h1>
-                        <h1 class="rotating-world">🌍</h1>
-                        <h1 class="logo split" data-splitting>Global Positioning System – Typeface</h1>
-                        <h1 class="rotating-world">🌍</h1>
-                    </div>
-                </div>
-            </div>
-            <p>Letter <span class="selected-letter">🔠</span> does not exist yet. Do you want to participate?</p>
-            <a class="button" href="https://ferdinandsorg.typeform.com/to/u8qNcA3p" target="_blank">Submit letter <span class="selected-letter">🔠</span></a>
-        </div>
-    </div>
-
-    <div class="popup" id="about">
-        <a class="closePopup"><button class="button">close</button></a>
-        <div class="popupWrapper">
-            <div class="floating-logo">
-                <div class="wrapper">
-                    <div class="marquee">
-                        <h1 class="logo split" data-splitting>Global Positioning System – Typeface</h1>
-                        <h1 class="rotating-world">🌍</h1>
-                        <h1 class="logo split" data-splitting>Global Positioning System – Typeface</h1>
-                        <h1 class="rotating-world">🌍</h1>
-                        <h1 class="logo split" data-splitting>Global Positioning System – Typeface</h1>
-                        <h1 class="rotating-world">🌍</h1>
-                        <h1 class="logo split" data-splitting>Global Positioning System – Typeface</h1>
-                        <h1 class="rotating-world">🌍</h1>
-                    </div>
-                </div>
-            </div>
-            <section>
+    <!--
+        .hit is the clickable area. It always keeps the width of the normal font style (data-label),
+        while the visible .button inside is free to shrink. So the cursor never "falls off" on hover.
+    -->
+    <dialog class="popup" id="about" aria-label="Info">
+        <div class="marquee" aria-hidden="true"></div>
+        <div class="popupWrapper" tabindex="-1" autofocus>
+            <section class="intro">
                 <h2>About the project</h2>
-                <p>In this project I figured out, how to draw letters in my surrounding. I planed routes and cycled them with my bike. I implemented the routes in a map and made it interactive.</p>
-                <p>After collecting at least one letter each, I will create a downloadable font.</p>
+                <p>GPS–T is a typeface made of bike rides. I look for letters in the streets of Leipzig, plan them as routes and cycle them.</p>
             </section>
 
-            <section class="image">
-                <img src="img/gps-graphic.gif" alt="GPS graphic" class="blendMulti"><br>
-            </section>
+            <!-- small windows: the graphic stays above the overview while it scrolls, see glyphs.js -->
+            <div class="glyphArea">
+                <div id="figure">
+                    <div class="graphic">
+                        <canvas role="img" aria-label="The selected letter as a glyph, as a route on a map or as a ride tracked by satellites"></canvas>
+                        <ul class="legend">
+                            <li><span aria-hidden="true">🔠</span> letter = <strong data-legend="letter"></strong></li>
+                            <li><span aria-hidden="true">🛰️</span> visible satellites = <strong data-legend="satellites"></strong></li>
+                            <li><span aria-hidden="true">🚲</span> distance = <strong data-legend="distance"></strong></li>
+                        </ul>
+                        <a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+                    </div>
+                    <div class="views" role="group" aria-label="View">
+                        <button type="button" class="button" data-view="glyph">Glyph</button>
+                        <button type="button" class="button" data-view="map">Map</button>
+                        <button type="button" class="button" data-view="satellites">Satellites</button>
+                    </div>
+                </div>
+                <section id="glyphs">
+                    <h2>Glyphs</h2>
+                    <div class="glyphGroups"></div>
+                </section>
+            </div>
 
             <section>
-                <h2>Submit your own letter</h2>
-                <p>If you tracked a letter on a map and want to participate on this project let me know!</p>
-                <p>For planing and tracking you can use tools like <a href="https://www.komoot.de" target="_blank">komoot</a> or <a href="https://www.strava.com" target="_blank">Strava</a>.</p>
-                <a class="button" href="https://ferdinandsorg.typeform.com/to/u8qNcA3p" target="_blank">Submit your own letter</a>
+                <h2>Download the typeface</h2>
+                <p>Take the ride home: all letters, numbers and signs in one font. Free to use, also for commercial projects.</p>
+                <a class="hit download" data-label="📦 Download font" href="download/GPS-T.zip" download><span class="button"><span aria-hidden="true">📦</span> Download font</span></a>
+            </section>
+
+            <footer class="aboutFooter">
+                <p class="keyboard">Press any letter from <kbd>A</kbd> to <kbd>Z</kbd>, any number from <kbd>0</kbd> to <kbd>9</kbd> or a special character to see its route. Use <kbd>←</kbd> and <kbd>→</kbd> to go through all of them.</p>
+                <p>A self-initiated project by <a class="link" href="https://ferdinands.org/" target="_blank" rel="noopener">Ferdinand Sorg</a>, started in 2021.</p>
+                <nav class="legal" aria-label="Legal">
+                    <button type="button" class="hit small" data-label="Imprint" data-open="imprint"><span class="button">Imprint</span></button>
+                    <button type="button" class="hit small" data-label="Privacy" data-open="privacy"><span class="button">Privacy</span></button>
+                </nav>
+            </footer>
+        </div>
+        <button type="button" class="hit closePopup" data-label="close"><span class="button">close</span></button>
+    </dialog>
+
+    <!-- .email is filled in by script.js, so the address is not readable in the source code -->
+    <dialog class="popup" id="imprint" aria-label="Imprint">
+        <div class="marquee" aria-hidden="true"></div>
+        <div class="popupWrapper" tabindex="-1" autofocus>
+            <section>
+                <h2>Imprint</h2>
+                <p>Ferdinand Sorg<br>Spittastr. 5b<br>04177 Leipzig, Germany</p>
+                <p>Email: <a class="link email"></a></p>
             </section>
             <section>
-                <h2>Info</h2>
-                <p>This is a self-initialised Project by <a href="https://ferdinands.org/" title="Ferdinand Sorg" target="_blank">Ferdinand Sorg</a> in 2021–2022.</p>
+                <p>Information according to § 5 DDG. Responsible for content according to § 18 (2) MStV: Ferdinand Sorg, address as above.</p>
             </section>
         </div>
-    </div>
+        <button type="button" class="hit closePopup" data-label="close"><span class="button">close</span></button>
+    </dialog>
 
-    <script src='./js/jquery.min.js'></script>
-    <script src='./js/mapbox-gl.js'></script>
-    <script src='./js/turf.min.js'></script>
-    <script src='./js/splitting.min.js'></script>
-    <script src="./script.js"></script>
-
-    <script>
-        // activate splitting
-        Splitting();
-    </script>
+    <dialog class="popup" id="privacy" aria-label="Privacy">
+        <div class="marquee" aria-hidden="true"></div>
+        <div class="popupWrapper" tabindex="-1" autofocus>
+            <section>
+                <h2>Privacy</h2>
+                <p>I use no cookies and no analytics on this website. The map is loaded from Mapbox, everything else comes from this server.</p>
+            </section>
+            <section>
+                <h2>Controller</h2>
+                <p>Ferdinand Sorg, Spittastr. 5b, 04177 Leipzig, Germany, <a class="link email"></a></p>
+            </section>
+            <section>
+                <h2>Hosting</h2>
+                <p>This website is hosted by IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, Germany. When you visit the site, the server automatically stores technical data in log files: IP address, date and time, the page requested, referrer, browser and operating system. This is necessary to deliver the website and keep it secure (Art. 6 (1) (f) GDPR). The log files are deleted after a short period. A data processing agreement with IONOS is in place.</p>
+            </section>
+            <section>
+                <h2>Map</h2>
+                <p>The map is provided by Mapbox, Inc., USA. When the page opens, your browser loads the map software and map images from Mapbox servers. Mapbox receives your IP address, browser and device type, the referring page and the map area you look at. The map also sends usage data to Mapbox and stores a small technical entry in the local storage of your browser. The map is the core of this project, so this is based on my legitimate interest in showing it (Art. 6 (1) (f) GDPR).</p>
+                <p>According to Mapbox, IP addresses are usually deleted after 30 days, and data transfers to the USA are covered by its certification under the EU-US Data Privacy Framework. More in the <a class="link" href="https://www.mapbox.com/legal/privacy" target="_blank" rel="noopener">Mapbox privacy policy</a>.</p>
+            </section>
+            <section>
+                <h2>Email</h2>
+                <p>If you contact me by email, I use your address and message only to reply to you (Art. 6 (1) (b) and (f) GDPR) and delete them once they are no longer needed.</p>
+            </section>
+            <section>
+                <h2>Your rights</h2>
+                <p>You have the right to access, rectification, erasure and restriction of processing of your data, to data portability and to object to processing (Art. 15 to 21 GDPR). You can also lodge a complaint with a supervisory authority, for example the Saxon Data Protection and Transparency Commissioner (Sächsischer Datenschutz- und Transparenzbeauftragter).</p>
+            </section>
+        </div>
+        <button type="button" class="hit closePopup" data-label="close"><span class="button">close</span></button>
+    </dialog>
 </body>
 
 </html>

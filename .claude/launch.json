@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "gps-t",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5501", "--directory", "map-geojson"],
+      "port": 5501
+    }
+  ]
+}

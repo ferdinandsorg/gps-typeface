@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gpx version="1.1" creator="gps-typeface" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>typeface OE dot01</name>
+    <desc>Planned route, not ridden. Based on OpenStreetMap data (ODbL).</desc>
+  </metadata>
+  <trk>
+    <name>typeface OE dot01</name>
+    <trkseg>
+      <trkpt lat="51.346275" lon="12.371339" />
+      <trkpt lat="51.346679" lon="12.371259" />
+      <trkpt lat="51.347245" lon="12.371146" />
+      <trkpt lat="51.347283" lon="12.371140" />
+      <trkpt lat="51.347391" lon="12.371124" />
+      <trkpt lat="51.347395" lon="12.371142" />
+      <trkpt lat="51.347414" lon="12.371204" />
+      <trkpt lat="51.347429" lon="12.371267" />
+      <trkpt lat="51.347441" lon="12.371386" />
+      <trkpt lat="51.347461" lon="12.371697" />
+      <trkpt lat="51.347488" lon="12.372186" />
+      <trkpt lat="51.347507" lon="12.372543" />
+      <trkpt lat="51.347513" lon="12.372688" />
+      <trkpt lat="51.347516" lon="12.373005" />
+      <trkpt lat="51.347515" lon="12.373197" />
+      <trkpt lat="51.347402" lon="12.373228" />
+      <trkpt lat="51.347370" lon="12.373231" />
+      <trkpt lat="51.347076" lon="12.373257" />
+      <trkpt lat="51.347058" lon="12.373260" />
+      <trkpt lat="51.347009" lon="12.373266" />
+      <trkpt lat="51.346442" lon="12.373323" />
+      <trkpt lat="51.346284" lon="12.371502" />
+      <trkpt lat="51.346276" lon="12.371356" />
+      <trkpt lat="51.346275" lon="12.371339" />
+    </trkseg>
+  </trk>
+</gpx>

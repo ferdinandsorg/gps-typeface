@@ -1,14 +1,33 @@
+@font-face {
+    font-family: 'Archivo';
+    src: url('fonts/archivo.woff2') format('woff2');
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+}
+
 :root {
     --fontMain: 'Archivo', sans-serif;
     --fontStyleNormal: "wdth" 125, "wght" 400;
     --fontStyleBold: "wdth" 125, "wght" 900;
     --fontStyleHover: "wdth" 62, "wght" 900;
     --fontStyleActive: "wdth" 62, "wght" 100;
+    --fontStyleText: "wdth" 86, "wght" 400;
     --colorMain: #AEF553;
     --colorDark: #000;
-    --colorLight: #F4FAEC;
-    --basicTransition: all 0.1s cubic-bezier(.32, .5, .78, .91);
-    --headerHeight: 52px;
+    /* two sizes for all buttons: large (About, Close, Download) and small (views, Imprint, Privacy).
+       The large one is limited by the longest button, it has to fit on a phone */
+    --buttonLarge: min(2rem, (100vw - 1rem) / 13);
+    --buttonSmall: 1rem;
+    --marqueeHeight: 60px;
+    --popupPadding: 4rem;
+    --barLineHeight: 1.25;
+    /* distance of text and buttons to the edge of the window */
+    --edge: 0.5rem;
+    /* bars and map reach a little over the edge, otherwise the green page can shine through as a thin line */
+    --bleed: -2px;
+    --border: 2px solid var(--colorDark);
+    --fontTransition: font-variation-settings 0.1s cubic-bezier(.32, .5, .78, .91);
 }
 
 * {
@@ -22,53 +41,117 @@ html {
 }
 
 body {
-    margin: 0;
-    padding: 0;
     font-family: var(--fontMain);
+    color: var(--colorDark);
     background-color: var(--colorMain);
+    overflow: hidden;
 }
 
-h1,
 h2 {
     font-variation-settings: var(--fontStyleBold);
     text-transform: uppercase;
-    margin-bottom: 1rem;
-}
-
-h2 {
-    margin-top: 1rem;
-    margin-bottom: 0.5rem;
+    margin: 1rem 0 0.5rem;
 }
 
 p {
     font-size: 1.25rem;
-    font-variation-settings: "wdth" 86, "wght" 400;
+    font-variation-settings: var(--fontStyleText);
 }
 
-small {
-    font-size: 0.5rem;
+:focus-visible {
+    outline: 3px solid var(--colorDark);
+    outline-offset: -5px;
 }
 
-p a:link,
-p a:visited,
-.button.btn-text {
-    font-variation-settings: "wdth" 125, "wght" 400;
+
+/* buttons */
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.button,
+.hit::before {
+    font-variation-settings: var(--fontStyleNormal);
+    text-transform: uppercase;
+    border: var(--border);
+}
+
+.button {
+    display: inline-block;
+    font-size: var(--buttonLarge);
+    transition: var(--fontTransition);
+}
+
+/* clickable area with constant size, the visible part inside may shrink */
+
+.hit {
+    display: inline-grid;
+    font-size: var(--buttonLarge);
     color: var(--colorDark);
-    transition: var(--basicTransition);
+    text-decoration: none;
+    text-align: left;
 }
 
-p a:hover,
-.button.btn-text:hover {
+.hit.small {
+    font-size: var(--buttonSmall);
+}
+
+.hit::before {
+    content: attr(data-label);
+    visibility: hidden;
+}
+
+.hit::before,
+.hit>* {
+    grid-area: 1 / 1;
+    place-self: start;
+    font-size: inherit;
+}
+
+/* text links shrink together with the text around them */
+
+.link {
+    position: relative;
+    display: inline-block;
+    color: inherit;
+    font-variation-settings: var(--fontStyleNormal);
+    text-decoration: underline;
+    transition: var(--fontTransition);
+}
+
+.link:hover {
     text-decoration: none;
     font-variation-settings: "wdth" 86, "wght" 900;
 }
 
-#map {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    width: 100%;
-    cursor: grab;
+/* invisible extension, keeps the cursor on the link after it got smaller */
+.link:hover::after {
+    content: '';
+    position: absolute;
+    inset: 0 -20% 0 100%;
+}
+
+@media (hover: hover) {
+
+    .button:hover,
+    .hit:hover .button {
+        font-variation-settings: var(--fontStyleHover);
+    }
+
+    .hit.small:hover .button {
+        background-color: var(--colorMain);
+    }
+}
+
+.button:active,
+.button.active,
+.hit:active .button {
+    font-variation-settings: var(--fontStyleActive);
 }
 
 
@@ -77,437 +160,760 @@ p a:hover,
 .header,
 .letterControl {
     position: fixed;
-    width: 100%;
-    left: 0;
-    z-index: 999;
+    left: var(--bleed);
+    right: var(--bleed);
+    z-index: 2;
+    background-color: var(--colorMain);
 }
 
 .header {
     top: 0;
-    text-align: center;
     display: flex;
-    flex-direction: row;
-    /* flex-wrap: wrap; */
     justify-content: space-between;
-    border-bottom: 2px solid var(--colorDark);
-    background-color: var(--colorMain);
-    /* background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 100%); */
+    /* lines on both sides, mobile browsers continue the green behind their own bars */
+    border-top: var(--border);
+    border-bottom: var(--border);
 }
 
-.letterControl {
-    /* background: linear-gradient(0deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 100%); */
-}
-
-a#logo {
-    color: var(--colorDark);
-    font-variation-settings: var(--fontStyleNormal);
-    text-decoration: none;
-    font-size: 2rem;
-    padding: 0 .2rem;
-    text-align: left;
-    width: -webkit-fill-available;
-    display: inline-flex;
+#logo {
+    flex: 1;
+    display: flex;
     justify-content: center;
     align-items: center;
-}
-
-.split .char {
-    transition: var(--basicTransition);
-}
-
-.split .char:hover {
-    font-variation-settings: var(--fontStyleHover);
-}
-
-a#logo #coordinates {
-    transition: var(--basicTransition);
-    margin-left: 0.4rem;
-}
-
-#about .logo {
-    font-variation-settings: "wdth" 62, "wght" 400;
-}
-
-.floating-logo .split .word .char:first-child,
-.floating-logo .split .char:hover {
-    font-variation-settings: var(--fontStyleBold);
-}
-
-.letterControl {
-    bottom: 0;
-}
-
-nav.about {
-    position: fixed;
-    top: 100px;
-    left: 0;
-    right: 0;
-    z-index: 10;
-    text-align: center;
-    transition: top 0.1s cubic-bezier(.32, .5, .78, .91);
-}
-
-
-/* footer */
-
-ul#letterOverview {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 2px solid var(--colorDark);
-    background-color: var(--colorMain);
-}
-
-ul#letterOverview li {
-    display: inline-block;
-    text-align: center;
-}
-
-.button {
-    font-family: var(--fontMain);
-    font-variation-settings: var(--fontStyleNormal);
-    padding: 0;
-    margin: 0;
-    display: inline-block;
-    cursor: pointer;
-    text-transform: uppercase;
+    gap: 0.4rem;
     font-size: 2rem;
-    color: var(--colorDark);
-    border: 2px solid var(--colorDark);
-    background: none;
-    text-decoration: none;
-    transition: var(--basicTransition);
+    font-weight: 400;
+    font-variation-settings: var(--fontStyleNormal);
+    font-feature-settings: "tnum";
+    white-space: nowrap;
 }
 
-.button.small {
-    font-size: 1rem;
+.word {
+    white-space: nowrap;
 }
 
-.letterButton {
-    width: 100%;
+.char>span {
+    transition: var(--fontTransition);
 }
 
-.button:hover {
+#logo .char {
+    display: inline-grid;
+    justify-items: center;
+    cursor: pointer;
+}
+
+#logo .char::before {
+    content: attr(data-label);
+    visibility: hidden;
+}
+
+#logo .char::before,
+#logo .char>span {
+    grid-area: 1 / 1;
+}
+
+#logo .char:hover>span {
     font-variation-settings: var(--fontStyleHover);
 }
 
-.button:focus,
-.button:active,
-.button.active {
-    font-variation-settings: var(--fontStyleActive);
+/* a little space above the dots of Ä Ö Ü, the same in both bars */
+.arrow,
+.letterButton {
+    line-height: var(--barLineHeight);
 }
 
-.button.small:hover {
+.arrow {
+    flex: none;
+    width: 60px;
+    border: none;
+}
+
+#arrowPrev {
+    border-right: var(--border);
+}
+
+#arrowNext {
+    border-left: var(--border);
+}
+
+/* the arrows of Archivo sit 0.081em below the middle of the capital letters */
+.arrow-sign {
+    display: inline-block;
+    transform: translateY(-0.081em);
+}
+
+.arrow-letter {
+    display: none;
+    text-transform: none;
+}
+
+@media (hover: hover) {
+    .arrow:hover .arrow-sign {
+        display: none;
+    }
+
+    .arrow:hover .arrow-letter {
+        display: inline;
+    }
+}
+
+/* bottom right, where the close button of the dialog appears */
+nav.about {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+}
+
+/* bottom left: shows and hides the lines of the font */
+.metrics {
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+}
+
+/* a quiet icon in the style of the lines, but with a large clickable area */
+#toggleMetrics {
+    display: block;
+    padding: 0.7rem var(--edge) var(--edge);
+    color: var(--colorMain);
+}
+
+#toggleMetrics svg {
+    display: block;
+    width: 1.6rem;
+    fill: currentColor;
+    /* capital letter exactly between the two lines */
+    font-size: 23.3px;
+    font-variation-settings: "wdth" 100, "wght" 700;
+    filter: drop-shadow(0 0 2px var(--colorDark));
+}
+
+/* the icon shows the selected letter and the state: lines are pale when they are hidden
+   (not gone, otherwise only a tiny dot would be left of the period) */
+#toggleMetrics .lines {
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-dasharray: 3 2;
+    transition: opacity 0.2s;
+}
+
+#toggleMetrics[aria-pressed="false"] .lines {
+    opacity: 0.35;
+}
+
+@media (hover: hover) {
+    #toggleMetrics[aria-pressed="false"]:hover .lines {
+        opacity: 0.8;
+    }
+}
+
+/* the clickable area reaches into the corner */
+nav.about .hit {
+    padding: var(--edge);
+}
+
+nav.about .button,
+.legal .button,
+.closePopup .button {
     background-color: var(--colorMain);
 }
 
-
-/* a.button.links {
-    text-transform: none;
-    border: none;
-    border-left: 2px solid var(--colorDark);
-    padding: 0 .4rem;
-    font-variation-settings: "wdth" 62, "wght" 400;
-    white-space: nowrap;
-    text-decoration: none;
+nav.about .hit>* {
+    justify-self: end;
 }
 
-a.button.links:hover {
-    font-variation-settings: "wdth" 100, "wght" 300;
-} */
 
-.button.btn-text {
-    font-size: 1.25rem;
-    text-decoration: none;
-    padding: 0.1rem 0.25rem;
+/* lines of the font above the map, placed by script.js */
+
+#fontLines {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s;
+    color: var(--colorMain);
+    font-size: 0.6rem;
+    font-variation-settings: var(--fontStyleText);
 }
 
-ul#letterOverview li .button {
-    border-bottom: none;
-    border-top: none;
-    border-left: none;
-    border-color: var(--colorDark);
+#fontLines.visible {
+    opacity: 1;
 }
 
-ul#letterOverview li:last-child .button {
-    border: none;
+#fontLines.turned,
+#fontLines.hidden {
+    opacity: 0;
 }
 
-.arrows {
-    width: 60px;
-    z-index: 999;
-    border: none;
-}
-
-.arrows#arrowPrev {
+#fontLines>div {
+    position: absolute;
     left: 0;
-    border-right: 2px solid var(--colorDark);
+    right: 0;
+    height: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 var(--edge);
+    border-top: 1px dashed;
 }
 
-.arrows#arrowNext {
-    right: 0;
-    border-left: 2px solid var(--colorDark);
+#fontLines span {
+    padding: 0.2rem 0;
+    text-shadow: 0 0 4px var(--colorDark);
+}
+
+/* the ascender is directly below the header, so its label has to be below the line */
+#fontLines>div:first-child {
+    align-items: flex-start;
+}
+
+
+/* map */
+
+#map {
+    position: fixed;
+    inset: 0 var(--bleed);
+    font-family: inherit;
+    background-color: #0b0b14;
 }
 
 .mapboxgl-control-container {
     display: none;
 }
 
-.navigationTool {
-    position: fixed;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    cursor: none;
+.rider {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--colorMain);
     pointer-events: none;
-    z-index: 998;
 }
 
-.cursorLine {
-    background-color: var(--colorDark);
+
+/* keyboard hint */
+
+.toast {
     position: fixed;
-    left: 0;
-    top: 0;
+    z-index: 2;
+    left: 50%;
+    bottom: calc(2rem * var(--barLineHeight) + 4px + var(--edge));
+    padding: 0.1rem 0.4rem;
+    border: var(--border);
+    background-color: var(--colorMain);
+    white-space: nowrap;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(-50%, 0.5rem);
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out, visibility 0.2s;
 }
 
-.cursorLine.verticalCursor {
-    width: 2px;
-    height: 100vh;
+.toast.visible {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
-.cursorLine.horizontalCursor {
+/* no hints for a keyboard on touch devices */
+@media (hover: none) {
+    .keyboard {
+        display: none;
+    }
+}
+
+kbd {
+    font: inherit;
+    font-variation-settings: var(--fontStyleBold);
+}
+
+
+/* footer */
+
+.letterControl {
+    bottom: 0;
+    border-top: var(--border);
+    border-bottom: var(--border);
+}
+
+#letterOverview {
+    display: flex;
+    list-style: none;
+}
+
+#letterOverview li {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+#letterOverview li+li {
+    border-left: var(--border);
+}
+
+.letterButton {
+    display: grid;
+    justify-content: center;
     width: 100%;
-    height: 2px;
+    border: none;
+    /* the widest letters (M, W) have to fit into 1/29 of the window */
+    font-size: min(2rem, 2.7vw);
+    /* the script sets capitals, CSS would turn ß into SS instead of ẞ */
+    text-transform: none;
 }
 
-.cursorPoint {
-    background-color: transparent;
-    position: fixed;
-    width: 10px;
-    height: 10px;
-    border: 2px solid var(--colorDark);
+/* the selected letter is already marked by its thin style */
+.letterButton.active:focus-visible {
+    outline: none;
 }
 
-.blendMulti {
-    mix-blend-mode: multiply;
+.letterButton::before {
+    content: attr(data-label);
+    visibility: hidden;
+    font-variation-settings: var(--fontStyleNormal);
 }
 
-.contentPage {
-    padding-top: var(--headerHeight);
-    width: 100%;
-    height: 100vh;
-    position: relative;
+.letterButton::before,
+.letterButton>span {
+    grid-area: 1 / 1;
 }
 
-.infoBox {
-    border: 2px solid var(--colorDark);
-    padding: 1rem;
-    margin-bottom: 1rem;
-    width: -webkit-fit-content;
-    max-width: 860px;
-    position: absolute;
-    background-color: rgba(255, 255, 255, 0.9);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-}
 
-.infoBox img {
-    width: 100%;
-}
+/* dialogs */
 
 .popup {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
     width: 100%;
     height: 100%;
-    z-index: 9999;
-    display: none;
+    max-width: none;
+    max-height: none;
+    overflow: hidden;
+    border: none;
+    color: inherit;
     background-color: var(--colorMain);
+    opacity: 0;
+    transition: opacity 0.2s, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+}
+
+.popup[open] {
+    opacity: 1;
+}
+
+@starting-style {
+    .popup[open] {
+        opacity: 0;
+    }
 }
 
 .popupWrapper {
-    width: 100%;
-    height: 100vh;
+    height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    cursor: pointer;
-}
-
-.popupWrapper>* {
-    margin: .5rem;
+    gap: 1rem;
+    padding: var(--popupPadding) var(--edge);
     text-align: center;
+    overflow: hidden auto;
 }
 
-.popupWrapper p {
-    margin-bottom: 0.5rem;
+/* focused on opening, so the arrow keys scroll the text */
+.popup:focus-visible,
+.popupWrapper:focus-visible {
+    outline: none;
+}
+
+#about .popupWrapper {
+    /* the end of the page is on one line with the close button */
+    padding-bottom: var(--edge);
+}
+
+#about .popupWrapper,
+#imprint .popupWrapper,
+#privacy .popupWrapper {
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 0;
+    text-align: left;
 }
 
 .popupWrapper section {
-    margin: 0;
+    flex: none;
     margin-top: 1rem;
     width: 100%;
     max-width: 960px;
 }
 
-#about .popupWrapper section.image {
-    text-align: center;
+.popupWrapper section p {
+    margin-bottom: 0.5rem;
 }
 
-.popupWrapper section:last-child {
+.popupWrapper>section:last-child {
     margin-bottom: 4rem;
 }
 
-#about .popupWrapper {
-    justify-content: flex-start;
-    align-items: flex-start;
-    overflow: scroll;
-    padding: 4rem 0.5rem;
+/* about: large introduction, then the glyphs, small notes at the end */
+
+#about section {
+    margin-top: 2rem;
 }
 
-#about .popupWrapper>* {
-    text-align: left;
+#about .intro {
+    margin-top: 1rem;
 }
 
-.floating-logo {
-    position: fixed;
-    z-index: 100;
-    top: 0;
-    left: 0;
-    right: 0;
-    margin: 0;
+#about .intro p {
+    font-size: 1.6rem;
+    line-height: 1.15;
+}
+
+.aboutFooter {
+    width: 100%;
+    max-width: 960px;
+    margin-top: 3rem;
+}
+
+.aboutFooter p {
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+}
+
+
+/* graphic: satellites, glyph or map */
+
+.glyphArea {
+    width: 100%;
+}
+
+/* small windows: from edge to edge, docks to the header without a gap */
+#figure {
+    position: sticky;
+    z-index: 1;
+    /* the scroll area starts below its padding, the lines of header and graphic overlap */
+    top: calc(var(--marqueeHeight) - 2px - var(--popupPadding));
+    margin: 1.5rem calc(var(--bleed) - var(--edge)) 0;
+    border: var(--border);
     background-color: var(--colorMain);
-    border-top: 2px solid var(--colorDark);
-    border-bottom: 2px solid var(--colorDark);
 }
 
-.floating-logo h1 {
-    font-variation-settings: var(--fontStyleNormal);
-    margin: 0;
+.graphic {
+    position: relative;
 }
 
-.floating-logo .wrapper {
-    max-width: 100%;
+.graphic canvas {
+    display: block;
+    width: 100%;
+    height: min(42vh, 510px);
+}
+
+/* three boxes like in the bar with the letters, exactly one is selected */
+.views {
+    display: flex;
+    border-top: var(--border);
+}
+
+.views .button {
+    flex: 1 1 0;
+    min-width: 0;
+    border: none;
+    font-size: var(--buttonSmall);
+    line-height: 1.6;
+}
+
+.views .button+.button {
+    border-left: var(--border);
+}
+
+/* longer word, the width must not depend on the text because it shrinks on hover */
+.views [data-view="satellites"] {
+    flex-grow: 1.6;
+}
+
+.views .button[aria-pressed="true"] {
+    color: var(--colorMain);
+    background-color: var(--colorDark);
+}
+
+/* too low for a docked graphic, e.g. a phone held sideways */
+@media (max-width: 1099px) and (max-height: 500px) {
+    #figure {
+        position: static;
+    }
+
+    .graphic canvas {
+        height: 300px;
+    }
+}
+
+.attribution {
+    display: none;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0 0.25rem;
+    font-size: 0.6rem;
+    color: inherit;
+    background-color: var(--colorMain);
+    text-decoration: none;
+}
+
+[data-mode="map"] .attribution {
+    display: block;
+}
+
+
+/* glyph overview */
+
+@font-face {
+    font-family: 'GPS-T';
+    src: url('fonts/gps-t.woff2') format('woff2');
+    font-display: swap;
+}
+
+#glyphs h3 {
+    margin: 1rem 0 0.4rem;
+    font-size: 1rem;
+    font-weight: 400;
+    font-variation-settings: var(--fontStyleText);
+}
+
+.glyphGrid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    /* neighbours share their lines */
+    gap: 2px;
+    padding: 2px;
+    background: none;
+}
+
+.glyph {
+    aspect-ratio: 1;
+    min-width: 0;
+    padding-bottom: 0.1em;
+    /* distance to header and close button when the arrow keys scroll */
+    scroll-margin: 5rem 0;
+    outline: var(--border);
+    font: 2rem/1 'GPS-T';
+}
+
+@media (hover: hover) {
+    #glyphs:not(.byKey) .glyph:hover {
+        color: var(--colorMain);
+        background-color: var(--colorDark);
+    }
+}
+
+.glyph[aria-pressed="true"] {
+    color: var(--colorMain);
+    background-color: var(--colorDark);
+}
+
+/* the outline is the line of the box, so the focus must not change it */
+.glyph:focus-visible {
+    outline: var(--border);
+    outline-offset: 0;
+}
+
+/* the selected glyph is black anyway, only others (reached with Tab) need a mark */
+.glyph:focus-visible:not([aria-pressed="true"]) {
+    box-shadow: inset 0 0 0 3px var(--colorDark);
+}
+
+@media (max-width: 600px) {
+    #about .intro p {
+        font-size: 1.35rem;
+    }
+
+    .glyphGrid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+
+/* same button as everywhere, only inverted */
+/* fixed line height, otherwise the emoji makes it higher than the other buttons */
+.download::before,
+.download .button {
+    line-height: 1.088;
+}
+
+.download .button {
+    color: var(--colorMain);
+    background-color: var(--colorDark);
+}
+
+.legend {
+    list-style: none;
+    position: absolute;
+    left: 0.5rem;
+    bottom: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.4s;
+    font-variation-settings: var(--fontStyleText);
+}
+
+.legend strong {
+    font-variation-settings: var(--fontStyleBold);
+}
+
+[data-mode="satellites"] .legend {
+    opacity: 1;
+}
+
+/* enough space: text on the left, graphic next to it */
+@media (min-width: 1100px) {
+    #about .popupWrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 960px) minmax(0, 500px);
+        grid-template-rows: repeat(3, auto) 1fr;
+        column-gap: 3rem;
+    }
+
+    .glyphArea {
+        display: contents;
+    }
+
+    #about .popupWrapper>*,
+    #glyphs {
+        grid-column: 1;
+    }
+
+    /* stays in place while the text scrolls */
+    #about #figure {
+        grid-area: 1 / 2 / span 4;
+        top: 0;
+        align-self: start;
+        margin: 2rem 0 0;
+    }
+
+    .graphic canvas {
+        height: min(510px, 100vh - 14rem);
+    }
+}
+
+/* floats above the text, the clickable area reaches into the corner */
+.closePopup {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    padding: var(--edge);
+}
+
+.closePopup>* {
+    justify-self: end;
+}
+
+/* two rows with a shared border */
+.legal {
+    margin-top: 1.5rem;
+    display: grid;
+    justify-items: start;
+}
+
+.legal .hit+.hit {
+    margin-top: -2px;
+}
+
+.marquee {
+    position: absolute;
+    z-index: 2;
+    height: var(--marqueeHeight);
+    top: 0;
+    left: var(--bleed);
+    right: var(--bleed);
     overflow: hidden;
+    background-color: var(--colorMain);
+    border-top: var(--border);
+    border-bottom: var(--border);
+    font-size: 2em;
+    text-transform: uppercase;
 }
 
-.floating-logo .marquee {
-    white-space: nowrap;
-    overflow: hidden;
+.marquee .track {
     display: inline-flex;
-    flex-direction: row;
     align-items: baseline;
+    white-space: nowrap;
     animation: marquee 20s linear infinite;
 }
 
-.floating-logo .marquee h1 {
+.marquee .track>* {
     margin-right: 1rem;
 }
 
+.marquee .char>span {
+    font-variation-settings: "wdth" 62, "wght" 400;
+}
+
+.marquee .char:first-child>span,
+.marquee .char:hover>span {
+    font-variation-settings: var(--fontStyleBold);
+}
+
 @keyframes marquee {
-    0% {
-        transform: translate3d(0, 0, 0);
-    }
-    100% {
+    to {
         transform: translate3d(-50%, 0, 0);
     }
 }
 
-.closePopup {
-    position: absolute;
-    right: 2px;
-    bottom: 2px;
-    left: 2px;
-    display: flex;
-    justify-content: flex-end;
-}
 
-p .selected-letter {
-    animation: letterAnimation 3s cubic-bezier(.32, .5, .78, .91) infinite;
-}
+/* small screens */
 
-@media screen and (max-width:1000px) {
-    .header {
-        border-top: 2px solid var(--colorDark);
+@media (max-width: 1000px) {
+    /* no space for the name, only the coordinates: as large as they fit between the arrows */
+    #logo .name {
+        position: absolute;
+        clip-path: inset(50%);
     }
-    .header #logo {
-        width: fit-content;
-        flex-direction: column;
+
+    #coordinates {
+        font-size: min(2rem, (100vw - 180px) / 15.5);
     }
-    .about .header #logo {
-        flex-direction: row;
-    }
-    a#logo #coordinates {
-        font-size: 0.6rem;
-        margin: 0;
-    }
-    header .button {
+
+    .arrow {
         width: 80px;
-    }
-    ul#letterOverview {
-        display: flex;
-        flex-wrap: nowrap;
-        overflow-x: scroll;
-    }
-    ul#letterOverview li {
-        width: fit-content !important;
-    }
-    ul#letterOverview li .button {
-        padding: 0 0.5rem;
-    }
-    .button {
-        font-size: 1.25rem;
-    }
-    .letterButton,
-    .button.arrows {
         font-size: 3rem;
     }
-    a.button.links {
-        border-top: 2px solid var(--colorDark);
-        font-size: 1.5rem;
+
+    .toast {
+        bottom: calc(3rem * var(--barLineHeight) + 4px + var(--edge));
     }
-    a.button.links.download {
-        border-left: 0;
+
+    #letterOverview {
+        position: relative;
+        overflow-x: auto;
+    }
+
+    #letterOverview li {
+        flex: none;
+    }
+
+    /* all boxes have the same width, so nothing jumps when a box changes its character */
+    .letterButton {
+        width: 1.3em;
+        font-size: 3rem;
     }
 }
 
-@media screen and (max-width:414px) {
-    a#logo #coordinates {
-        font-variation-settings: "wdth" 120;
+/* phones: one line for each coordinate */
+@media (max-width: 600px) {
+    #coordinates {
+        display: grid;
+        justify-items: center;
+        line-height: 1.1;
+        font-size: min(2rem, (100vw - 180px) / 7.4);
+    }
+
+    .bracket {
+        display: none;
     }
 }
 
-@media screen and (max-width:375px) {
-    a#logo #coordinates {
-        font-variation-settings: "wdth" 110;
-    }
-}
+@media (prefers-reduced-motion: reduce) {
 
-@media screen and (max-width:350px) {
-    a#logo #coordinates {
-        font-variation-settings: "wdth" 100;
+    .marquee .track {
+        animation: none;
     }
-}
 
-@media screen and (max-width:320px) {
-    a#logo #coordinates {
-        font-variation-settings: "wdth" 90;
-    }
-}
-
-@keyframes letterAnimation {
-    0% {
-        font-variation-settings: var(--fontStyleNormal);
-    }
-    50% {
-        font-variation-settings: var(--fontStyleHover);
-    }
-    100% {
-        font-variation-settings: var(--fontStyleNormal);
+    .toast {
+        transition: none;
     }
 }
