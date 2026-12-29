@@ -22,6 +22,8 @@
     --marqueeHeight: 60px;
     --popupPadding: 4rem;
     --barLineHeight: 1.25;
+    /* letters and arrows in the two bars, see also: small screens */
+    --barFont: 2rem;
     /* distance of text and buttons to the edge of the window */
     --edge: 0.5rem;
     /* bars and map reach a little over the edge, otherwise the green page can shine through as a thin line */
@@ -402,7 +404,7 @@ nav.about .hit>* {
     position: fixed;
     z-index: 2;
     left: 50%;
-    bottom: calc(2rem * var(--barLineHeight) + 4px + var(--edge));
+    bottom: calc(var(--barFont) * var(--barLineHeight) + 4px + var(--edge));
     padding: 0.1rem 0.4rem;
     border: var(--border);
     background-color: var(--colorMain);
@@ -596,6 +598,7 @@ kbd {
     top: calc(var(--marqueeHeight) - 2px - var(--popupPadding));
     margin: 1.5rem calc(var(--bleed) - var(--edge)) 0;
     border: var(--border);
+    border-top: none;
     background-color: var(--colorMain);
 }
 
@@ -789,6 +792,7 @@ kbd {
         top: 0;
         align-self: start;
         margin: 2rem 0 0;
+        border-top: var(--border);
     }
 
     .graphic canvas {
@@ -875,13 +879,10 @@ kbd {
         font-size: min(2rem, (100vw - 180px) / 15.5);
     }
 
+    /* same boxes as the letters below */
     .arrow {
-        width: 80px;
-        font-size: 3rem;
-    }
-
-    .toast {
-        bottom: calc(3rem * var(--barLineHeight) + 4px + var(--edge));
+        width: 1.3em;
+        font-size: var(--barFont);
     }
 
     #letterOverview {
@@ -896,17 +897,18 @@ kbd {
     /* all boxes have the same width, so nothing jumps when a box changes its character */
     .letterButton {
         width: 1.3em;
-        font-size: 3rem;
+        font-size: var(--barFont);
     }
 }
 
-/* phones: one line for each coordinate */
+/* phones: boxes of 50 x 48 px, large enough for a finger */
 @media (max-width: 600px) {
+    :root {
+        --barFont: 1.75rem;
+    }
+
     #coordinates {
-        display: grid;
-        justify-items: center;
-        line-height: 1.1;
-        font-size: min(2rem, (100vw - 180px) / 7.4);
+        font-size: min(1.25rem, (100vw - 120px) / 14.5);
     }
 
     .bracket {
