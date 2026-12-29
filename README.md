@@ -7,7 +7,7 @@
 ## Structure
 
 - `gpx/` – recorded and planned routes, the source of every letter
-- `map-geojson/` – the website, upload this folder (including `.htaccess`)
+- `map-geojson/` – the website, uploaded to the server by `.github/workflows/deploy.yml` after every push
 - `tools/build-letters.mjs` – turns all GPX files into `map-geojson/data/letters.json`
 - `tools/build-font.py` – builds the font and `map-geojson/download/GPS-T.zip` from `letters.json` (needs `pip install fonttools brotli`)
 - `tools/build-streets.py` – turns OpenStreetMap data into `map-geojson/data/streets.json`, the thin lines behind the letters on the info page

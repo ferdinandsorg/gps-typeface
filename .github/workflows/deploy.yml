@@ -1,0 +1,76 @@
+# Uploads map-geojson/ to https://gps-t.ferdinands.org/
+name: Deploy
+
+on:
+  push:
+    branches: [main, new-letters]
+    paths: ['map-geojson/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://gps-t.ferdinands.org
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp > /dev/null
+
+      # The log is public: it must not show what else is on the server.
+      - name: Find an encrypted connection
+        run: |
+          host="${FTP_SERVER#*://}"; host="${host%%/*}"
+          for url in "sftp://$host" "ftp://$host"; do
+            echo "Trying ${url%%:*}"
+            cat > "$RUNNER_TEMP/settings" <<EOF
+          set cmd:fail-exit yes
+          set net:max-retries 2
+          set net:timeout 20
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-data yes
+          set sftp:auto-confirm yes
+          open --env-password -u "$FTP_USERNAME" $url
+          EOF
+            if (cat "$RUNNER_TEMP/settings"; echo "cls -1 > /dev/null") > "$RUNNER_TEMP/test" && lftp -f "$RUNNER_TEMP/test" > /dev/null 2>&1; then
+              echo "Connected"; exit 0
+            fi
+          done
+          echo "::error::No encrypted connection or wrong login"; exit 1
+
+      - name: Check that the folder belongs to this website
+        run: |
+          curl -fsS "$SITE/index.html" -o "$RUNNER_TEMP/live.html"
+          (cat "$RUNNER_TEMP/settings"; echo "get index.html -o $RUNNER_TEMP/remote.html") > "$RUNNER_TEMP/check"
+          lftp -f "$RUNNER_TEMP/check" > /dev/null 2>&1 || { echo "::error::No index.html in the start folder of this login"; exit 1; }
+          cmp -s "$RUNNER_TEMP/live.html" "$RUNNER_TEMP/remote.html" || { echo "::error::The start folder of this login is a different website"; exit 1; }
+          # do not replace server rules that were not written for this website
+          (cat "$RUNNER_TEMP/settings"; echo "get .htaccess -o $RUNNER_TEMP/remote.htaccess") > "$RUNNER_TEMP/check"
+          lftp -f "$RUNNER_TEMP/check" > /dev/null 2>&1 || true
+          if [ -s "$RUNNER_TEMP/remote.htaccess" ] && ! grep -q "^# Compress text files" "$RUNNER_TEMP/remote.htaccess"; then
+            echo "::error::The server already has a different .htaccess"; exit 1
+          fi
+          echo "Folder is correct"
+
+      - name: Upload
+        run: |
+          # index.html last, so nobody gets the new page with old files; nothing is deleted on the server
+          (cat "$RUNNER_TEMP/settings"
+           echo "mirror --reverse --no-perms --overwrite --exclude-glob .DS_Store --exclude-glob index.html map-geojson/ ./"
+           echo "put -O ./ map-geojson/index.html") > "$RUNNER_TEMP/upload"
+          lftp -f "$RUNNER_TEMP/upload"
+
+      - name: Compare with the live site
+        run: |
+          for file in index.html script.js style.css data/letters.json download/GPS-T.zip; do
+            curl -fsS "$SITE/$file?check=$GITHUB_RUN_ID" | cmp - "map-geojson/$file" && echo "$file is live"
+          done

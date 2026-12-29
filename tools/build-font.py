@@ -93,7 +93,7 @@ KERNING_MINIMUM = 25   # smaller corrections are left out
 BAND = 50              # height of the slices in which distances are measured
 
 README = """GPS–T – Global Positioning System Typeface
-A typeface made of bike rides through Leipzig, by Ferdinand Sorg.
+A typeface made of the streets of Leipzig, by Ferdinand Sorg.
 https://gps-t.ferdinands.org/
 
 Install
@@ -287,7 +287,7 @@ def build_font():
         "psName": "GPST-Regular",
         "version": f"Version {VERSION}",
         "designer": "Ferdinand Sorg",
-        "description": "A typeface made of bike rides through Leipzig",
+        "description": "A typeface made of the streets of Leipzig",
         "vendorURL": "https://gps-t.ferdinands.org/",
         "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1. "
                               "This license is available with a FAQ at: https://openfontlicense.org",
